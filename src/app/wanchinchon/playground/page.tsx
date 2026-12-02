@@ -12,7 +12,7 @@ export default function WanchinchonPlaygroundPage() {
             <header className="page-intro">
                 <p className="hero-topic">Construir</p>
                 <h1 className="mt-3">Wanchinchon Playground</h1>
-                <p>Edita, ejecuta, guarda y explica programas sin enviar el código a un servidor.</p>
+                <p>Wanchinchon 0.4: edita, ejecuta y guarda programas con contratos y encapsulación, en tu navegador y sin enviar el código a un servidor.</p>
             </header>
             <WanchinchonWorkerPlayground />
         </main>

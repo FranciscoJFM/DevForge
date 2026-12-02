@@ -48,7 +48,7 @@ export default function WanchinchonLearnPage() {
                 setBusy(false);
                 setError('No fue posible cargar el motor de ejecución.');
             };
-            worker.postMessage({ id: selected + 1, source: code, version: '0.2' });
+            worker.postMessage({ id: selected + 1, source: code, version: '0.4' });
         } catch {
             setBusy(false);
             setError('No fue posible iniciar el motor.');
@@ -60,7 +60,7 @@ export default function WanchinchonLearnPage() {
             <header className="page-intro">
                 <p className="hero-topic">Wanchinchon Academy</p>
                 <h1 className="mt-3">Aprende Wanchinchon desde cero</h1>
-                <p>Elige una lección, modifica el código y observa el resultado real del intérprete.</p>
+                <p>Elige una lección, modifica el código y practica contratos y encapsulación con el intérprete Wanchinchon 0.4.</p>
             </header>
             <div className="mt-8 grid gap-5 lg:grid-cols-[14rem_1fr]">
                 <nav className="panel h-fit p-3" aria-label="Lecciones">

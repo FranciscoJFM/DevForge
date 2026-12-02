@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import { run, WanError } from '@/lib/wanchinchon';
 import { parseV2, runV2, WanV2Error } from '@/lib/wanchinchon-v2';
 import { explainWanchinchonTrace } from '@/lib/wanchinchonExplain';
@@ -158,8 +159,9 @@ export default function WanchinchonLab() {
             <p className="mini-tag">Lenguaje experimental</p>
             <h2 id="wanchinchon-title" className="mt-3 text-2xl font-bold">Wanchinchon Lang</h2>
             <p className="subtle mt-2 max-w-3xl leading-7">
-                Modo experimental 0.1/0.2. Solo la palabra «wanchonchin» proviene del niño; las demás palabras son propuestas técnicas. 0.2 incluye variables, funciones, constructores, métodos, expresiones y control de flujo. Los módulos, HTTP, async y compilación nativa siguen pendientes.
+                Laboratorio clásico 0.1/0.2. Solo la palabra «wanchonchin» proviene del niño; las demás palabras son propuestas técnicas. Para usar contratos 0.3 y encapsulación 0.4, abre el Playground actualizado.
             </p>
+            <Link className="btn-primary mt-4 inline-flex" href="/wanchinchon/playground">Probar Wanchinchon 0.4</Link>
             <div className="mt-5 grid gap-4 lg:grid-cols-2">
                 <div>
                     <label className="block"><span className="mb-2 block font-bold">Ejemplo</span><select className="field" value={example} onChange={event => changeExample(event.target.value as 'familia02' | 'casa' | 'invernadero')}><option value="familia02">Familia 0.2</option><option value="casa">Casa 0.1</option><option value="invernadero">Invernadero 0.1</option></select></label>

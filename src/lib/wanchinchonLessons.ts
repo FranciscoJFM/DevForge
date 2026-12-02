@@ -86,6 +86,24 @@ export const wanchinchonLessons: WanchinchonLesson[] = [
         expected: 'Resultado: 12',
         explanation: ['Puedes combinar funciones y variables.', 'Las decisiones deben verificarse con el resultado visible.', 'Guarda el programa .wan para seguirlo después.'],
     },
+    {
+        number: 9,
+        slug: 'contratos',
+        title: 'Define lo que un ser sabe hacer',
+        summary: 'Usa un contrato para exigir métodos y compartir comportamientos.',
+        code: 'mundo Equipo\n  contrato Hablador\n    hacer saluda() -> texto\n  fin\n\n  ser Persona implementa Hablador\n    rasgo nombre: texto = "Sin nombre"\n    nace(nombre: texto)\n      yo.nombre = nombre\n    fin\n    hacer saluda() -> texto\n      devuelve "Hola, soy " + yo.nombre\n    fin\n  fin\n\n  chon quien: Hablador = crea Persona("Luna")\n  repite 2 veces\n    dice quien.saluda()\n  fin\nfin',
+        expected: 'Hola, soy Luna\nHola, soy Luna',
+        explanation: ['contrato declara métodos que un ser debe ofrecer.', 'implementa obliga a que los métodos y sus tipos coincidan.', 'Un contrato también puede usarse como tipo para variables y parámetros.'],
+    },
+    {
+        number: 10,
+        slug: 'encapsulacion',
+        title: 'Protege los datos de un ser',
+        summary: 'Oculta el estado interno y permite cambiarlo mediante métodos públicos.',
+        code: 'mundo Banco\n  ser Cuenta\n    privado rasgo saldo: numero = 0\n    privado hacer montoValido(monto: numero) -> logico\n      devuelve monto > 0\n    fin\n    hacer depositar(monto: numero) -> texto\n      si yo.montoValido(monto)\n        yo.saldo = yo.saldo + monto\n        devuelve "Depositado"\n      sino\n        devuelve "Monto invalido"\n      fin\n    fin\n    hacer consultarSaldo() -> numero\n      devuelve yo.saldo\n    fin\n  fin\n\n  chon cuenta = crea Cuenta()\n  dice cuenta.depositar(20)\n  dice cuenta.depositar(5)\n  dice cuenta.consultarSaldo()\nfin',
+        expected: 'Depositado\nDepositado\n25',
+        explanation: ['privado rasgo guarda un dato que no se puede leer desde fuera.', 'privado hacer limita un método auxiliar a la propia clase.', 'Los métodos públicos validan y controlan los cambios al estado.'],
+    },
 ];
 
 export function findWanchinchonLesson(slug: string) {

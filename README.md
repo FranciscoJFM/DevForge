@@ -84,12 +84,14 @@ En `/wanchinchon` puedes escribir mundos, seres, vínculos y sucesos con el inte
 - La ejecución limita sucesos y acciones.
 - No ejecuta JavaScript arbitrario ni comparte el programa con el servidor.
 - El grafo es una vista del AST; no admite edición bidireccional.
-## Wanchinchon 0.2
+## Wanchinchon 0.4
 
-- El laboratorio detecta programas con sintaxis 0.2 y ejecuta variables `chon`, constantes `fijo`, funciones `hacer`, constructores `nace`, métodos, expresiones y bloques `si/sino/repite`.
-- El modo 0.1 continúa disponible con mundos, seres, vínculos y sucesos.
-- La ejecución ocurre en el navegador sin `eval`, módulos ni comunicación externa.
-- La compilación a JavaScript, análisis estático completo, módulos, tipos genéricos y compilación nativa no están implementados en DevForge.
+- El Playground ejecuta variables `chon`, constantes `fijo`, funciones `hacer`, constructores `nace`, métodos, expresiones y bloques `si/sino/repite`.
+- Los contratos `contrato` y `implementa` verifican firmas de métodos; también pueden usarse como tipos de parámetros y variables.
+- Anteponer `privado` a un `rasgo` o método oculta el estado y los auxiliares; los métodos públicos conservan el control de acceso y validación.
+- La Academia ofrece lecciones de contratos y encapsulación; se mantiene compatibilidad con programas 0.1/0.2/0.3.
+- La ejecución ocurre en Web Worker y en el navegador, sin `eval` ni comunicación externa.
+- Módulos, async, tipos genéricos, herencia, análisis estático completo y compilación nativa no están implementados en DevForge.
 
 ## Organización
 - `src/app/` rutas y páginas

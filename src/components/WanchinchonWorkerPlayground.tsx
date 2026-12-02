@@ -5,7 +5,7 @@ import { wanchinchonLessons } from '@/lib/wanchinchonLessons';
 
 type WanResult = {
     ok: true;
-    version: '0.1' | '0.2';
+    version: '0.1' | '0.2' | '0.3' | '0.4';
     result: {
         world: string;
         messages: string[];
@@ -38,7 +38,7 @@ function explainError(message: string) {
     return 'Revisa la línea indicada y compara la instrucción con la documentación.';
 }
 
-type SavedProject = { name: string; code: string; version: '0.1' | '0.2'; updatedAt: string };
+type SavedProject = { name: string; code: string; version: '0.1' | '0.2' | '0.3' | '0.4'; updatedAt: string };
 
 function readSavedProjects(): SavedProject[] {
     if (typeof window === 'undefined') return [];
@@ -61,7 +61,7 @@ export default function WanchinchonWorkerPlayground({
     lessonName?: string;
 }) {
     const [code, setCode] = useState(initialCode ?? wanchinchonLessons[0].code);
-    const [version, setVersion] = useState<'0.1' | '0.2'>('0.2');
+    const [version, setVersion] = useState<'0.1' | '0.2' | '0.3' | '0.4'>('0.4');
     const [name, setName] = useState(lessonName ?? 'mi-primer-programa');
     const [result, setResult] = useState<WanResult | null>(null);
     const [error, setError] = useState<WanError['error'] | null>(null);
@@ -178,7 +178,7 @@ export default function WanchinchonWorkerPlayground({
         <section className="panel p-5 md:p-7" aria-label="Playground Wanchinchon">
             <div className="mt-2 grid gap-3 md:grid-cols-3">
                 <label><span className="mb-2 block font-bold">Proyecto</span><input className="field" value={name} maxLength={55} onChange={event => setName(event.target.value)} /></label>
-                <label><span className="mb-2 block font-bold">Versión</span><select className="field" value={version} onChange={event => setVersion(event.target.value as '0.1' | '0.2')}><option value="0.2">0.2 actual</option><option value="0.1">0.1 legacy</option></select></label>
+                <label><span className="mb-2 block font-bold">Versión</span><select className="field" value={version} onChange={event => setVersion(event.target.value as '0.1' | '0.2' | '0.3' | '0.4')}><option value="0.4">0.4 actual</option><option value="0.3">0.3</option><option value="0.2">0.2</option><option value="0.1">0.1 legacy</option></select></label>
                 <label><span className="mb-2 block font-bold">Mis programas</span><select className="field" value="" onChange={event => restore(event.target.value)}><option value="">Seleccionar...</option>{saved.map(project => <option key={project.name} value={project.name}>{project.name}</option>)}</select></label>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
