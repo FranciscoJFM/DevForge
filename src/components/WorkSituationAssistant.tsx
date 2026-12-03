@@ -13,6 +13,14 @@ const situations = [
         href: '/trabajo-sostenible',
     },
     {
+        id: 'job-change',
+        label: 'Me citaron por el fin de un proyecto o mi empleo',
+        title: 'Prepárate para escuchar, preguntar y dejar constancia',
+        description: 'Organiza tus preguntas, anota lo que te comuniquen y pide tiempo para revisar cualquier propuesta que no entiendas.',
+        action: 'Preparar una reunión laboral',
+        href: '/trabajo-sostenible#devprotect-title',
+    },
+    {
         id: 'abuse',
         label: 'Mi jefe me grita o humilla',
         title: 'Haz una bitácora privada y busca un canal seguro',

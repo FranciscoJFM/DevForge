@@ -25,6 +25,7 @@ npm run build
 - Desde Desarrollo puedes elegir un stack, practicar con ejemplos descargables y preparar una integración en API Studio.
 - Herramientas incluye JSON, UUID, comparación de texto, SQL y SOQL, XML, SOAP y borradores Markdown. API Studio genera cURL, fetch y documentación en el navegador.
 - Empatía Jobs enlaza la revisión de vacantes, Interview Lab, Portfolio y el kit de trabajo sostenible.
+- El kit de trabajo sostenible incluye preparación para reuniones laborales y una bitácora opcional con varias entradas. La bitácora se guarda en el almacenamiento local del navegador, no está cifrada y puede exportarse o borrarse desde la página.
 - CotizaFácil incluye una demo que calcula totales en MXN e imprime la cotización o permite guardarla como PDF desde el navegador.
 - El buscador guarda favoritos y enlaces recientes en el navegador. Portfolio y Project Builder exportan archivos locales. El episodio de REST tiene transcripción y narración según la voz disponible en el navegador.
 
