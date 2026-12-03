@@ -46,7 +46,7 @@ export const wanchinchonLessons: WanchinchonLesson[] = [
         slug: 'repite',
         title: 'Repite acciones',
         summary: 'Ejecuta un bloque varias veces.',
-        code: 'mundo Conteo\n  chon numero: numero = 1\n  repite 3 veces\n    dice numero\n    cambia numero = numero + 1\n  fin\nfin',
+        code: 'mundo Conteo\n  chon contador: numero = 1\n  repite 3 veces\n    dice contador\n    cambia contador = contador + 1\n  fin\nfin',
         expected: '1\n2\n3',
         explanation: ['repite recibe un entero.', 'El bloque se ejecuta una vez por repetición.', 'cambia actualiza una variable.'],
     },

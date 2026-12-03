@@ -13,8 +13,8 @@ DevForge 3.1 is an incremental preview. Existing routes remain in place; the wor
 | `/devevidence` | Private work contributions, outcomes, and validation notes |
 | `/devtime` | User-started timer and manual time entries |
 | `/wanchinchon` | Language story and learning paths |
-| `/wanchinchon/docs` | Supported 0.4 grammar and current limitations |
-| `/wanchinchon/playground` | 0.4 execution plus the experimental 0.5 Explain Engine view |
+| `/wanchinchon/docs` | 0.4 reference, 0.5/0.6 checks, and 0.7 integer/list syntax |
+| `/wanchinchon/playground` | 0.7 experimental execution, neon editor styling, and versioned engines |
 
 App Router pages remain Server Components. Interactive forms, browser storage, timers, Web Crypto, and the Wanchinchon Worker stay in client components. The same private workspace payload is shared by DevProtect, DevEvidence, and DevTime through `PrivateWorkspaceVault`.
 
@@ -32,7 +32,7 @@ DevHub is separate from the encrypted work vault. Its project summaries and task
 
 ## Wanchinchon version boundary
 
-The 0.5 selector is an experimental **Explain Engine** preview. It runs the existing 0.4 parser/runtime and adds human-readable descriptions of actual trace records. It does not add grammar, static flow analysis, a step debugger, modules, native compilation, `.exe` generation, a CLI distribution, or a VS Code extension. The stable language reference remains 0.4 until those features have independent implementations and conformance tests.
+The 0.5 selector remains experimental and runs the 0.4 grammar/runtime with basic symbol checks and trace explanations. The 0.6 selector adds `mientras`, inclusive `para`, `rompe`, `continua`, and the one-Unicode-scalar `caracter` type. The 0.7 selector adds safe `entero` values and dynamic lists with bounded length, indexing, `longitud`, `agrega`, and `quita`. New features remain version-gated; 0.1–0.6 do not enable list syntax. Neither preview is a complete type or control-flow checker. Wanchinchon still has no step debugger, modules, native compilation, `.exe` generation, CLI distribution, or VS Code extension. See [`wanchinchon-0.6.md`](wanchinchon-0.6.md) and [`wanchinchon-0.7.md`](wanchinchon-0.7.md) for the experimental specifications.
 
 Programs still execute in a Web Worker with existing size, event, step, and timeout limits. A Worker is not a certified security sandbox.
 
@@ -61,7 +61,9 @@ Acceptance checks:
 - The vault round-trips valid data, rejects an incorrect passphrase, and never stores a plaintext record in the encrypted envelope.
 - Legacy notes are not silently migrated or deleted; a successful opt-in migration encrypts them before removing the old copy.
 - DevEvidence and DevTime use the same encrypted vault; manual time entry works without starting a timer, and the timer only records after the user stops it.
-- The 0.5 preview executes the supported 0.4 grammar and explains real trace entries; 0.1–0.4 compatibility tests continue to pass.
+- The 0.5 preview executes the supported 0.4 grammar, rejects undefined symbols and invalid `crea` targets before execution, and explains real trace entries; 0.1–0.4 compatibility tests continue to pass.
+- The 0.6 preview executes bounded `mientras`/`para` loops and validates `caracter` literals; its new syntax stays disabled in 0.1–0.5.
+- The 0.7 preview validates safe integers and list operations, rejects invalid indexes and circular list references, and keeps list syntax disabled in 0.1–0.6.
 - DevHub validates local project/task data, keeps saved links on the same origin, and does not send its workspace data to a server.
 - Each new route has a unique title, labeled controls, visible keyboard focus, and status/error announcements. Validate keyboard navigation and a narrow mobile viewport before production.
 - The integration has not been certified against WCAG 2.2 AA, Lighthouse, or production performance budgets; run those audits before a full rollout.

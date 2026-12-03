@@ -94,6 +94,26 @@ En `/wanchinchon` puedes escribir mundos, seres, vínculos y sucesos con el inte
 - La ejecución ocurre en Web Worker y en el navegador, sin `eval` ni comunicación externa.
 - Módulos, async, tipos genéricos, herencia, análisis estático completo y compilación nativa no están implementados en DevForge.
 
+## Wanchinchon 0.5 (experimental)
+
+- Conserva la gramática y el runtime 0.4.
+- Añade una revisión estática básica de variables, funciones y seres no definidos, además de explicaciones basadas en la traza real.
+- No es un verificador completo de tipos o flujo de control, ni incluye depurador paso a paso o compilación nativa.
+
+## Wanchinchon 0.6 (experimental)
+
+- Añade `mientras`, `para` con límite inclusivo, `rompe`, `continua` y literales del tipo `caracter` (un punto Unicode).
+- Conserva la revisión básica de nombres de 0.5 y mantiene los cambios de sintaxis limitados a la selección 0.6.
+- El Playground ejecuta el intérprete en un Web Worker con límites de pasos y tiempo; todavía no es un compilador nativo ni un sandbox certificado.
+- La especificación experimental está en [`docs/wanchinchon-0.6.md`](docs/wanchinchon-0.6.md).
+
+## Wanchinchon 0.7 (experimental)
+
+- Agrega `entero` (entero seguro) y `lista` dinámica con literales, lectura/escritura por índice, `longitud`, `agrega` y `quita`.
+- Las listas pueden mezclar tipos por el tipado gradual, pero no permiten referencias circulares y tienen un máximo de 10 000 elementos.
+- El Playground ofrece ahora un tema oscuro neon y conserva la exportación `.wan`. Aún no hay extensión de VS Code ni servidor de lenguaje.
+- Consulta [`docs/wanchinchon-0.7.md`](docs/wanchinchon-0.7.md) para sintaxis, límites y próximos pasos.
+
 ## Organización
 - `src/app/` rutas y páginas
 - `src/components/` componentes compartidos

@@ -371,3 +371,38 @@ input[type="checkbox"] { accent-color: var(--accent); }
     .quote-demo.panel { margin: 0; padding: 0; border: 0; background: #fff; color: #111; }
     .quote-demo tr { break-inside: avoid; }
 }
+
+.wan-playground-shell {
+    border-color: #256d83;
+    background:
+        radial-gradient(ellipse at 92% 0%, #ff3edb14, transparent 38%),
+        radial-gradient(ellipse at 5% 90%, #28f2ff0d, transparent 40%),
+        #101827;
+    box-shadow: 0 0 0 1px #29e8ff12, 0 0 32px #17ddff12;
+}
+.wan-ide-titlebar { border-bottom: 1px solid #253b54; padding-bottom: .85rem; }
+.wan-ide-lights { display: inline-flex; gap: .35rem; }
+.wan-ide-lights i { width: .62rem; height: .62rem; border-radius: 50%; background: #ff4d9d; box-shadow: 0 0 9px #ff4d9d88; }
+.wan-ide-lights i:nth-child(2) { background: #ffcf5a; box-shadow: 0 0 9px #ffcf5a88; }
+.wan-ide-lights i:nth-child(3) { background: #70ffaf; box-shadow: 0 0 9px #70ffaf88; }
+.wan-ide-brand { color: #55efff; font-size: .79rem; letter-spacing: .13em; }
+.wan-ide-version { border: 1px solid #7649a8; border-radius: 999px; background: #211b36; color: #e2a8ff; padding: .18rem .55rem; font-size: .72rem; font-weight: 700; }
+.wan-ide-file { color: #9fb3d5; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; }
+.wan-playground-shell .field:not(.wan-code-editor):not(.wan-console-output) { border-color: #344967; background: #0a1220; color: #e4f2ff; }
+.wan-playground-shell .field:focus { border-color: #48eaff; box-shadow: 0 0 0 3px #27dfff24; }
+.wan-playground-shell .btn-primary { background: linear-gradient(110deg, #55edff, #a5ffcb); box-shadow: 0 0 18px #25e3ef38; }
+.wan-playground-shell .btn-primary:hover:not(:disabled) { background: linear-gradient(110deg, #a4f9ff, #d2ffb3); }
+.wan-playground-shell .btn-secondary { border-color: #38536e; background: #141f32; color: #d7eaff; }
+.wan-playground-shell .btn-secondary:hover:not(:disabled) { border-color: #35ddf3; background: #1b2b42; }
+.wan-code-editor {
+    border-color: #2b5069;
+    background: #080e19;
+    color: #d9f7ff;
+    caret-color: #58f4ff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    line-height: 1.7;
+    tab-size: 2;
+    box-shadow: inset 0 0 30px #10d8e40b;
+}
+.wan-code-editor:focus { border-color: #55efff; box-shadow: 0 0 0 3px #27dfff24, inset 0 0 30px #10d8e414; }
+.wan-console-output { border-color: #28655d; background: #08130f; color: #b9ff9d; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }

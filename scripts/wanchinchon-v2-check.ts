@@ -1,5 +1,8 @@
 import { parseV2, runV2 } from '../src/lib/wanchinchon-v2';
 import { explainWanchinchonTrace } from '../src/lib/wanchinchonExplain';
+import { wanchinchonLessons } from '../src/lib/wanchinchonLessons';
+import { parseV2 as parseWorkerV2 } from '../public/wanchinchon/engine/v2.js';
+import { executeV2 as executeWorkerV2 } from '../public/wanchinchon/engine/runtime-v2.js';
 
 const source = `mundo Familia
   ser Persona
@@ -46,5 +49,20 @@ const explanations = explainWanchinchonTrace(result.trace);
 if (!explanations.some(message => message.startsWith('Cambió el estado: '))) {
     throw new Error(`La traza no explicó los cambios del programa: ${JSON.stringify(explanations)}`);
 }
+const workerOptions = {
+    allowContracts: true,
+    allowEncapsulation: true,
+    strictSymbols: true,
+    allowControlFlow: true,
+    allowCharacters: true,
+    allowCollections: true,
+};
+for (const lesson of wanchinchonLessons) {
+    const lessonResult = executeWorkerV2(parseWorkerV2(lesson.code, workerOptions));
+    if (lessonResult.messages.join('\n') !== lesson.expected) {
+        throw new Error(`La lección ${lesson.slug} falló en Wanchinchon 0.6: ${JSON.stringify(lessonResult.messages)}`);
+    }
+}
 console.log(JSON.stringify(result.messages));
 console.log(JSON.stringify(sumResult.messages));
+console.log(`${wanchinchonLessons.length} lecciones aprobadas con Wanchinchon 0.7`);

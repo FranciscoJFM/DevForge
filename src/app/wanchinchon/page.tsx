@@ -21,8 +21,8 @@ export default function WanchinchonPage() {
                 <h2 id="wanchinchon-actions" className="section-title">¿Qué quieres hacer hoy?</h2>
                 <div className="grid-cards mt-5">
                     <Link className="quick-tool" href="/wanchinchon/aprender"><span><strong>Aprender desde cero</strong><span>Diez lecciones progresivas y ejecutables.</span></span></Link>
-                    <Link className="quick-tool" href="/wanchinchon/playground"><span><strong>Crear mi programa</strong><span>Editor real, consola, estado y exportación.</span></span></Link>
-                    <Link className="quick-tool" href="/wanchinchon/docs"><span><strong>Consultar documentación</strong><span>Tipos, operadores, funciones y restricciones.</span></span></Link>
+                    <Link className="quick-tool" href="/wanchinchon/playground"><span><strong>Crear mi programa</strong><span>Prueba 0.7 experimental: listas, enteros, bucles y caracteres.</span></span></Link>
+                    <Link className="quick-tool" href="/wanchinchon/docs"><span><strong>Consultar documentación</strong><span>Sintaxis estable, funciones 0.6/0.7 y restricciones.</span></span></Link>
                     <Link className="quick-tool" href="/wanchinchon/mundos"><span><strong>Explorar mundos</strong><span>Ejemplos de personajes y sucesos.</span></span></Link>
                 </div>
             </section>

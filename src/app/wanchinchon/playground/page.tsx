@@ -3,7 +3,7 @@ import WanchinchonWorkerPlayground from '@/components/WanchinchonWorkerPlaygroun
 
 export const metadata: Metadata = {
     title: 'Wanchinchon Playground',
-    description: 'Editor ejecutable de Wanchinchon con consola, estado, traza y explicación.',
+    description: 'Editor experimental de Wanchinchon 0.7 con enteros, listas, bucles, caracteres y traza.',
 };
 
 export default function WanchinchonPlaygroundPage() {
@@ -12,7 +12,7 @@ export default function WanchinchonPlaygroundPage() {
             <header className="page-intro">
                 <p className="hero-topic">Construir</p>
                 <h1 className="mt-3">Wanchinchon Playground</h1>
-                <p>Prueba el preview 0.5 de Explain Engine o ejecuta programas con la gramática estable 0.4. El código corre en tu navegador y no se envía a un servidor.</p>
+                <p>Prueba Wanchinchon 0.7 experimental con enteros seguros, listas, bucles y caracteres Unicode. Revisa nombres antes de ejecutar, explora la traza y selecciona versiones anteriores. El código corre en tu navegador y no se envía a un servidor.</p>
             </header>
             <WanchinchonWorkerPlayground />
         </main>
