@@ -26,18 +26,19 @@ test('Learning Experience routes and worker are present', () => {
 
 test('Worker uses version selection and real engines', () => {
     const worker = file('public/wanchinchon/wan-worker.mjs');
-    assert.match(worker, /parseV2\(source,\{allowContracts:version==='0\.3'\|\|version==='0\.4',allowEncapsulation:version==='0\.4'\}\)/);
+    assert.match(worker, /parseV2\(source,\{allowContracts:version==='0\.3'\|\|version==='0\.4'\|\|version==='0\.5',allowEncapsulation:version==='0\.4'\|\|version==='0\.5'\}\)/);
     assert.match(worker, /executeV2\(/);
     assert.match(worker, /run\(source/);
     assert.match(worker, /data\?\.version==='0\.1'/);
     assert.match(worker, /data\?\.version==='0\.3'/);
     assert.match(worker, /data\?\.version==='0\.4'/);
+    assert.match(worker, /data\?\.version==='0\.5'/);
     assert.doesNotMatch(worker, /eval\(|new Function\(/);
 });
 
 test('Playground supports execution, stop, storage and export', () => {
     const playground = file('src/components/WanchinchonWorkerPlayground.tsx');
-    for (const keyword of ['new Worker', 'terminate()', 'localStorage.setItem', 'new Blob', 'URL.createObjectURL', 'trace', 'variables', '0.1', '0.2', '0.3', '0.4']) {
+    for (const keyword of ['new Worker', 'terminate()', 'localStorage.setItem', 'new Blob', 'URL.createObjectURL', 'trace', 'variables', '0.1', '0.2', '0.3', '0.4', '0.5']) {
         assert.ok(playground.includes(keyword), keyword);
     }
 });
@@ -109,6 +110,26 @@ test('0.2 programs remain executable without contract syntax', () => {
 fin`;
 
     assert.equal(executeV2(parseV2(source)).messages.join('\n'), '12');
+});
+
+test('0.5 preview preserves 0.4 grammar and produces a real execution trace', () => {
+    const source = `mundo Casa
+  ser Niño
+    rasgo feliz: logico = falso
+  fin
+  ser Wanchonchin
+  fin
+  cuando Niño pide Wanchonchin
+    cambia Niño.feliz = verdadero
+    dice "Wanchonchin listo"
+  fin
+  ocurre Niño pide Wanchonchin
+fin`;
+
+    const result = executeV2(parseV2(source, { allowContracts: true, allowEncapsulation: true }));
+    assert.equal(result.messages.join('\n'), 'Wanchonchin listo');
+    assert.ok(result.trace.some(entry => entry.type === 'event'));
+    assert.ok(result.trace.some(entry => entry.type === 'change' && entry.trait === 'feliz'));
 });
 
 test('0.4 encapsulation hides private state and allows controlled access', () => {

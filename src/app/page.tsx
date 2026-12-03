@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Boxes, BookOpen, Braces, BriefcaseBusiness, FileCode2, GitPullRequest, HeartHandshake, ShieldCheck, Terminal, Workflow } from 'lucide-react';
+import { Boxes, BookOpen, Braces, BriefcaseBusiness, FileCode2, GitPullRequest, HeartHandshake, LayoutDashboard, ShieldCheck, Terminal, Workflow } from 'lucide-react';
 import HeroWorkbench from '@/components/HeroWorkbench';
 import HomeSearch from '@/components/HomeSearch';
 
@@ -33,10 +33,11 @@ export default function Home() {
             <div className="containerx home-hero-inner">
                 <div>
                     <p className="hero-topic">Salesforce <span>·</span> Android <span>·</span> Web</p>
-                    <h1>Aprende. Construye. <span>Resuelve.</span></h1>
-                    <p className="hero-description">Practica con problemas reales de desarrollo, comprueba tus soluciones y crece profesionalmente sin descuidar tu bienestar.</p>
+                    <h1>¿Qué vamos a <span>construir hoy?</span></h1>
+                    <p className="hero-description">Busca una herramienta, resuelve un problema o retoma tus proyectos y aprendizaje.</p>
                     <HomeSearch />
                     <div className="hero-actions">
+                        <Link className="btn-primary" href="/devhub"><LayoutDashboard size={18} aria-hidden="true" /> Mi espacio</Link>
                         <Link className="btn-primary" href="/rescue-center"><Braces size={19} aria-hidden="true" /> Resolver un problema</Link>
                         <Link className="btn-secondary" href="/academia"><BookOpen size={18} aria-hidden="true" /> Comenzar a aprender</Link>
                     </div>
@@ -96,10 +97,25 @@ export default function Home() {
             </article>
         </section>
 
+        <section className="containerx home-section" aria-labelledby="home-work-tools">
+            <div className="microapp-feature">
+                <div>
+                    <p className="pill">Trabajo profesional · privado por defecto</p>
+                    <h2 id="home-work-tools" className="section-title mt-3">Organiza tu trabajo y tus logros</h2>
+                    <p>Registra contribuciones verificables y tiempo que tú decides anotar. Los datos se guardan en una bóveda cifrada local.</p>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                    <Link href="/devevidence" className="btn-primary">Registrar evidencia</Link>
+                    <Link href="/devtime" className="btn-secondary">Registrar tiempo</Link>
+                    <Link href="/trabajo-sostenible" className="btn-secondary">Preparar una conversación</Link>
+                </div>
+            </div>
+        </section>
+
         <section className="containerx home-section" aria-labelledby="home-wanchinchon">
             <div className="microapp-feature">
                 <div>
-                    <p className="pill">Wanchinchon 0.2</p>
+                    <p className="pill">Wanchinchon 0.5 · preview experimental</p>
                     <h2 id="home-wanchinchon" className="section-title mt-3">Imagina un mundo. Dale vida con código.</h2>
                     <p>Todo comenzó con una toalla llamada wanchonchin. Aprende, escribe, ejecuta y explica tus propios programas.</p>
                 </div>

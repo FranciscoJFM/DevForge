@@ -20,7 +20,7 @@ export default function WanchinchonPage() {
             <section className="mt-8" aria-labelledby="wanchinchon-actions">
                 <h2 id="wanchinchon-actions" className="section-title">¿Qué quieres hacer hoy?</h2>
                 <div className="grid-cards mt-5">
-                    <Link className="quick-tool" href="/wanchinchon/aprender"><span><strong>Aprender desde cero</strong><span>Ocho lecciones progresivas y ejecutables.</span></span></Link>
+                    <Link className="quick-tool" href="/wanchinchon/aprender"><span><strong>Aprender desde cero</strong><span>Diez lecciones progresivas y ejecutables.</span></span></Link>
                     <Link className="quick-tool" href="/wanchinchon/playground"><span><strong>Crear mi programa</strong><span>Editor real, consola, estado y exportación.</span></span></Link>
                     <Link className="quick-tool" href="/wanchinchon/docs"><span><strong>Consultar documentación</strong><span>Tipos, operadores, funciones y restricciones.</span></span></Link>
                     <Link className="quick-tool" href="/wanchinchon/mundos"><span><strong>Explorar mundos</strong><span>Ejemplos de personajes y sucesos.</span></span></Link>
@@ -29,8 +29,8 @@ export default function WanchinchonPage() {
             <section className="panel mt-8 p-6">
                 <p className="mini-tag">Primer programa</p>
                 <h2 className="mt-3 text-2xl font-bold">Crea tu primer programa en 5 pasos</h2>
-                <ol className="mt-4 grid gap-3 md:grid-cols-5">
-                    {['Abre el playground', 'Escribe mundo', 'Añade dice', 'Ejecuta el programa', 'Explica la traza'].map((step, index) => <li key={step} className="rounded-lg border border-[color:var(--line)] p-3"><strong>{index + 1}.</strong> {step}</li>)}
+                <ol className="mt-4 grid list-decimal gap-3 pl-5 md:grid-cols-5">
+                    {['Abre el playground', 'Escribe mundo', 'Añade dice', 'Ejecuta el programa', 'Explica la traza'].map(step => <li key={step} className="rounded-lg border border-[color:var(--line)] p-3">{step}</li>)}
                 </ol>
                 <Link className="btn-primary mt-5" href="/wanchinchon/aprender">Iniciar la primera lección</Link>
             </section>

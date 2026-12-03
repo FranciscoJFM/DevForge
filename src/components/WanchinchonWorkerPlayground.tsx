@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { wanchinchonLessons } from '@/lib/wanchinchonLessons';
+import { explainWanchinchonTrace } from '@/lib/wanchinchonExplain';
 
 type WanResult = {
     ok: true;
-    version: '0.1' | '0.2' | '0.3' | '0.4';
+    version: '0.1' | '0.2' | '0.3' | '0.4' | '0.5';
     result: {
         world: string;
         messages: string[];
@@ -38,7 +39,7 @@ function explainError(message: string) {
     return 'Revisa la línea indicada y compara la instrucción con la documentación.';
 }
 
-type SavedProject = { name: string; code: string; version: '0.1' | '0.2' | '0.3' | '0.4'; updatedAt: string };
+type SavedProject = { name: string; code: string; version: WanResult['version']; updatedAt: string };
 
 function readSavedProjects(): SavedProject[] {
     if (typeof window === 'undefined') return [];
@@ -61,7 +62,7 @@ export default function WanchinchonWorkerPlayground({
     lessonName?: string;
 }) {
     const [code, setCode] = useState(initialCode ?? wanchinchonLessons[0].code);
-    const [version, setVersion] = useState<'0.1' | '0.2' | '0.3' | '0.4'>('0.4');
+    const [version, setVersion] = useState<WanResult['version']>('0.5');
     const [name, setName] = useState(lessonName ?? 'mi-primer-programa');
     const [result, setResult] = useState<WanResult | null>(null);
     const [error, setError] = useState<WanError['error'] | null>(null);
@@ -178,7 +179,7 @@ export default function WanchinchonWorkerPlayground({
         <section className="panel p-5 md:p-7" aria-label="Playground Wanchinchon">
             <div className="mt-2 grid gap-3 md:grid-cols-3">
                 <label><span className="mb-2 block font-bold">Proyecto</span><input className="field" value={name} maxLength={55} onChange={event => setName(event.target.value)} /></label>
-                <label><span className="mb-2 block font-bold">Versión</span><select className="field" value={version} onChange={event => setVersion(event.target.value as '0.1' | '0.2' | '0.3' | '0.4')}><option value="0.4">0.4 actual</option><option value="0.3">0.3</option><option value="0.2">0.2</option><option value="0.1">0.1 legacy</option></select></label>
+                <label><span className="mb-2 block font-bold">Versión</span><select className="field" value={version} onChange={event => setVersion(event.target.value as WanResult['version'])}><option value="0.5">0.5 preview · Explain Engine</option><option value="0.4">0.4 estable</option><option value="0.3">0.3</option><option value="0.2">0.2</option><option value="0.1">0.1 legacy</option></select></label>
                 <label><span className="mb-2 block font-bold">Mis programas</span><select className="field" value="" onChange={event => restore(event.target.value)}><option value="">Seleccionar...</option>{saved.map(project => <option key={project.name} value={project.name}>{project.name}</option>)}</select></label>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -200,9 +201,25 @@ export default function WanchinchonWorkerPlayground({
             {result && <div className="mt-5 grid gap-4 lg:grid-cols-2" aria-live="polite">
                 <section><h3 className="font-bold">Consola</h3><p className="subtle mt-1">Motor {result.version} · Mundo {result.result.world}</p><pre className="field mt-3 min-h-32 whitespace-pre-wrap text-sm"><code>{result.result.messages.length ? result.result.messages.join('\n') : '(No hay mensajes)'}</code></pre></section>
                 <section><h3 className="font-bold">Estado final</h3><pre className="field mt-3 max-h-64 overflow-auto text-sm"><code>{JSON.stringify({ seres: result.result.state, variables: result.result.variables ?? {} }, null, 2)}</code></pre></section>
-                <section className="lg:col-span-2"><h3 className="font-bold">Sucesos y traza</h3><pre className="field mt-3 max-h-96 overflow-auto text-sm"><code>{JSON.stringify(result.result.trace.slice(0, 120), null, 2)}</code></pre></section>
+                <section className="lg:col-span-2">
+                    <h3 className="font-bold">Explain Engine · ¿qué pasó?</h3>
+                    <p className="subtle mt-1 text-sm">Explicaciones derivadas de la traza real del intérprete; no son texto generado por IA.</p>
+                    {result.result.trace.length ? <ol className="mt-3 grid gap-2">
+                        {explainWanchinchonTrace(result.result.trace.slice(0, 120)).map((explanation, index) => {
+                            const entry = result.result.trace[index];
+                            return <li className="rounded-lg border border-[color:var(--line)] p-3" key={`${entry.type}-${index}`}>
+                                <span className="mini-tag">{entry.type}{typeof entry.line === 'number' ? ` · línea ${entry.line}` : ''}</span>
+                                <p className="mt-2 text-sm">{explanation}</p>
+                            </li>;
+                        })}
+                    </ol> : <p className="subtle mt-3">El intérprete no generó sucesos para este programa.</p>}
+                    <details className="mt-4">
+                        <summary className="cursor-pointer font-semibold">Ver traza estructurada</summary>
+                        <pre className="field mt-3 max-h-96 overflow-auto text-sm"><code>{JSON.stringify(result.result.trace.slice(0, 120), null, 2)}</code></pre>
+                    </details>
+                </section>
             </div>}
-            <p className="subtle mt-5 text-sm">Ejecutado en Web Worker con límites de tamaño, pasos, sucesos y 2 segundos. No es un sandbox certificado.</p>
+            <p className="subtle mt-5 text-sm">La vista 0.5 es experimental: conserva la gramática y el runtime 0.4 y añade explicaciones de trazas. La ejecución usa un Web Worker con límites de tamaño, pasos, sucesos y 2 segundos; no es un sandbox certificado.</p>
         </section>
     );
 }

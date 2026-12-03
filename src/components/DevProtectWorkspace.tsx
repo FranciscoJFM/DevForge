@@ -1,21 +1,9 @@
 "use client";
 
-import { useEffect, useState } from 'react';
-import { Check, Copy, Download, Trash2 } from 'lucide-react';
-import { downloadText } from '@/lib/localDownload';
-
-type WorkLog = {
-    id: string;
-    date: string;
-    category: string;
-    participants: string;
-    hours: string;
-    facts: string;
-    documents: string;
-    nextSteps: string;
-};
-
-const STORAGE_KEY = 'devforge-work-protect';
+import { useState } from 'react';
+import { Check, Copy, Trash2 } from 'lucide-react';
+import PrivateWorkspaceVault from '@/components/PrivateWorkspaceVault';
+import type { PrivateWorkspaceData, WorkLog } from '@/lib/privateWorkspaceVault';
 
 const emptyLog: Omit<WorkLog, 'id'> = {
     date: '',
@@ -54,163 +42,50 @@ const meetingChecklist = [
     },
 ];
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-    return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function isWorkLog(value: unknown): value is WorkLog {
-    return isRecord(value)
-        && typeof value.id === 'string'
-        && typeof value.date === 'string'
-        && typeof value.category === 'string'
-        && typeof value.participants === 'string'
-        && typeof value.hours === 'string'
-        && typeof value.facts === 'string'
-        && typeof value.documents === 'string'
-        && typeof value.nextSteps === 'string';
-}
-
-function readStoredLogs(raw: string | null): { logs: WorkLog[]; migrated: boolean } {
-    if (!raw) return { logs: [], migrated: false };
-
-    const value: unknown = JSON.parse(raw);
-    if (Array.isArray(value)) {
-        if (!value.every(isWorkLog)) {
-            throw new Error('El formato de la bitácora no es válido.');
-        }
-        return { logs: value, migrated: false };
-    }
-
-    if (isRecord(value)
-        && typeof value.date === 'string'
-        && typeof value.hours === 'string'
-        && typeof value.guard === 'string'
-        && typeof value.incident === 'string') {
-        return {
-            logs: [{
-                id: `migrated-${Date.now()}`,
-                date: value.date,
-                category: 'Registro anterior',
-                participants: '',
-                hours: value.hours,
-                facts: [value.incident, value.guard && `Guardias o mensajes: ${value.guard}`]
-                    .filter(Boolean)
-                    .join('\n\n'),
-                documents: '',
-                nextSteps: '',
-            }],
-            migrated: true,
-        };
-    }
-
-    throw new Error('No se pudo reconocer el formato guardado de la bitácora.');
-}
-
-function formatLogs(logs: WorkLog[]) {
-    return [
-        'DevForge — Bitácora laboral',
-        'Orientación general; no constituye asesoría jurídica.',
-        'Revisa el archivo antes de compartirlo. El archivo descargado no está cifrado.',
-        '',
-        ...logs.flatMap((log, index) => [
-            `ENTRADA ${index + 1}`,
-            `Fecha: ${log.date || 'Sin indicar'}`,
-            `Tema: ${log.category}`,
-            `Personas o roles presentes: ${log.participants || 'Sin indicar'}`,
-            `Horas adicionales registradas: ${log.hours || 'Sin indicar'}`,
-            'Hechos y palabras recordadas:',
-            log.facts || 'Sin indicar',
-            'Documentos ofrecidos o pendientes:',
-            log.documents || 'Sin indicar',
-            'Acuerdos y próximos pasos:',
-            log.nextSteps || 'Sin indicar',
-            '',
-        ]),
-    ].join('\n');
-}
-
-export default function DevProtectWorkspace() {
+function DevProtectForm({
+    data,
+    save,
+}: {
+    data: PrivateWorkspaceData;
+    save: (next: PrivateWorkspaceData) => Promise<boolean>;
+}) {
     const [log, setLog] = useState(emptyLog);
-    const [logs, setLogs] = useState<WorkLog[]>([]);
     const [style, setStyle] = useState('Colaborativo');
     const [situation, setSituation] = useState('');
     const [copied, setCopied] = useState(false);
-    const [loaded, setLoaded] = useState(false);
-    const [loadFailed, setLoadFailed] = useState(false);
+    const [saving, setSaving] = useState(false);
     const [notice, setNotice] = useState('');
     const [feedbackError, setFeedbackError] = useState('');
 
-    useEffect(() => {
-        try {
-            const result = readStoredLogs(localStorage.getItem(STORAGE_KEY));
-            setLogs(result.logs);
-            if (result.migrated) {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(result.logs));
-                setNotice('Tu registro anterior se convirtió al nuevo formato.');
-            }
-        } catch {
-            setLoadFailed(true);
-            setFeedbackError('No se pudo leer la bitácora del navegador. No guardes información nueva hasta revisar o borrar los datos existentes.');
-        } finally {
-            setLoaded(true);
-        }
-    }, []);
-
-    function persistLogs(nextLogs: WorkLog[]) {
-        if (loadFailed) {
-            setFeedbackError('Borra los datos ilegibles antes de guardar una nueva bitácora.');
-            return false;
-        }
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(nextLogs));
-            setLogs(nextLogs);
-            setFeedbackError('');
-            return true;
-        } catch {
-            setFeedbackError('No se pudo guardar en este navegador. Comprueba el espacio disponible o exporta tus notas antes de salir.');
-            return false;
-        }
-    }
-
-    function saveLog() {
+    async function saveLog() {
+        setFeedbackError('');
+        setNotice('');
         if (!log.facts.trim()) {
             setFeedbackError('Describe al menos los hechos principales antes de guardar.');
             return;
         }
+        setSaving(true);
         const entry: WorkLog = { ...log, id: crypto.randomUUID() };
-        if (persistLogs([entry, ...logs])) {
-            setLog(emptyLog);
-            setNotice('Entrada guardada solo en este navegador.');
+        try {
+            if (await save({ ...data, workLogs: [entry, ...data.workLogs] })) {
+                setLog(emptyLog);
+                setNotice('Entrada cifrada y guardada en este navegador.');
+            }
+        } finally {
+            setSaving(false);
         }
     }
 
-    function removeLog(id: string) {
+    async function removeLog(id: string) {
         if (!window.confirm('¿Borrar esta entrada de la bitácora?')) return;
-        if (persistLogs(logs.filter(entry => entry.id !== id))) {
-            setNotice('Entrada borrada.');
+        if (await save({ ...data, workLogs: data.workLogs.filter(entry => entry.id !== id) })) {
+            setNotice('Entrada borrada de la bóveda.');
         }
     }
 
-    function clearLogs() {
-        if (!window.confirm('¿Borrar todas las entradas guardadas en este navegador? Esta acción no se puede deshacer.')) return;
-        try {
-            localStorage.removeItem(STORAGE_KEY);
-            setLogs([]);
-            setLoadFailed(false);
-            setFeedbackError('');
-            setNotice('Se borraron todas las entradas de este navegador.');
-        } catch {
-            setFeedbackError('No se pudieron borrar los datos del navegador.');
-        }
-    }
-
-    function exportLogs() {
-        try {
-            downloadText('devforge-bitacora-laboral.txt', formatLogs(logs));
-            setNotice('Bitácora descargada. El archivo no está cifrado; guárdalo en un lugar seguro.');
-        } catch {
-            setFeedbackError('No se pudo descargar la bitácora desde este navegador.');
-        }
+    async function clearLogs() {
+        if (!window.confirm('¿Borrar todas las entradas laborales de la bóveda? Esta acción no se puede deshacer.')) return;
+        if (await save({ ...data, workLogs: [] })) setNotice('Se borraron las entradas laborales.');
     }
 
     const response = style === 'Firme'
@@ -231,10 +106,10 @@ export default function DevProtectWorkspace() {
     }
 
     return (
-        <section className="devprotect-workspace panel mt-8 p-5 md:p-7" aria-labelledby="devprotect-title">
+        <section className="devprotect-workspace panel mt-5 p-5 md:p-7" aria-labelledby="devprotect-title">
             <h2 id="devprotect-title" className="text-2xl font-bold">DevProtect: preparación y bitácora laboral</h2>
             <p className="subtle mt-2">
-                La información se guarda solo si tú lo decides, en el almacenamiento local de este navegador. No se envía a un servidor ni se cifra: evita equipos compartidos y no incluyas datos médicos, contraseñas, nombres completos innecesarios, información de clientes ni secretos de la empresa.
+                Tus notas se cifran en este navegador y no se envían a un servidor. Evita guardar datos médicos, contraseñas, nombres completos innecesarios, información de clientes o secretos de la empresa.
             </p>
 
             <div className="mt-5 grid gap-4 md:grid-cols-3">
@@ -270,7 +145,7 @@ export default function DevProtectWorkspace() {
                         </label>
                         <label>
                             <span className="mb-2 block font-semibold">Personas o roles presentes (mejor usa roles)</span>
-                            <input className="field" value={log.participants} onChange={event => setLog(current => ({ ...current, participants: event.target.value }))} placeholder="Ej.: Recursos Humanos, líder" />
+                            <input className="field" maxLength={300} value={log.participants} onChange={event => setLog(current => ({ ...current, participants: event.target.value }))} placeholder="Ej.: Recursos Humanos, líder" />
                         </label>
                         <label>
                             <span className="mb-2 block font-semibold">Horas adicionales (si aplica)</span>
@@ -279,17 +154,17 @@ export default function DevProtectWorkspace() {
                     </div>
                     <label className="mt-3 block">
                         <span className="mb-2 block font-semibold">Hechos y palabras que recuerdas</span>
-                        <textarea className="field min-h-28" required value={log.facts} onChange={event => setLog(current => ({ ...current, facts: event.target.value }))} placeholder="¿Qué se comunicó? ¿Qué quedó sin confirmar?" />
+                        <textarea className="field min-h-28" maxLength={5000} required value={log.facts} onChange={event => setLog(current => ({ ...current, facts: event.target.value }))} placeholder="¿Qué se comunicó? ¿Qué quedó sin confirmar?" />
                     </label>
                     <label className="mt-3 block">
                         <span className="mb-2 block font-semibold">Documentos ofrecidos o pendientes</span>
-                        <textarea className="field min-h-20" value={log.documents} onChange={event => setLog(current => ({ ...current, documents: event.target.value }))} />
+                        <textarea className="field min-h-20" maxLength={2000} value={log.documents} onChange={event => setLog(current => ({ ...current, documents: event.target.value }))} />
                     </label>
                     <label className="mt-3 block">
                         <span className="mb-2 block font-semibold">Acuerdos y próximos pasos</span>
-                        <textarea className="field min-h-20" value={log.nextSteps} onChange={event => setLog(current => ({ ...current, nextSteps: event.target.value }))} placeholder="Incluye responsables y fechas si los conoces." />
+                        <textarea className="field min-h-20" maxLength={2000} value={log.nextSteps} onChange={event => setLog(current => ({ ...current, nextSteps: event.target.value }))} placeholder="Incluye responsables y fechas si los conoces." />
                     </label>
-                    <button type="button" className="btn-primary mt-4" onClick={saveLog} disabled={!loaded || loadFailed}>Guardar entrada</button>
+                    <button type="button" className="btn-primary mt-4" onClick={saveLog} disabled={saving}>{saving ? 'Cifrando…' : 'Guardar entrada'}</button>
                 </div>
 
                 <div>
@@ -314,17 +189,14 @@ export default function DevProtectWorkspace() {
             <section className="mt-7 border-t border-[color:var(--line)] pt-5" aria-labelledby="devprotect-log-title">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h3 id="devprotect-log-title" className="text-lg font-bold">Entradas guardadas ({logs.length})</h3>
-                        <p className="subtle mt-1 text-sm">Se conservan en este navegador hasta que las borres o se eliminen sus datos.</p>
+                        <h3 id="devprotect-log-title" className="text-lg font-bold">Entradas guardadas ({data.workLogs.length})</h3>
+                        <p className="subtle mt-1 text-sm">Se conservan cifradas hasta que bloquees o borres la bóveda.</p>
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                        <button type="button" className="btn-secondary" onClick={exportLogs} disabled={!loaded || logs.length === 0}><Download size={16} /> Exportar .txt</button>
-                        <button type="button" className="btn-secondary" onClick={clearLogs} disabled={!loaded || (logs.length === 0 && !loadFailed)}><Trash2 size={16} /> Borrar todo</button>
-                    </div>
+                    {data.workLogs.length > 0 && <button type="button" className="btn-secondary" onClick={clearLogs}><Trash2 size={16} /> Borrar todas</button>}
                 </div>
-                {logs.length > 0 ? (
+                {data.workLogs.length > 0 ? (
                     <ul className="mt-4 space-y-3">
-                        {logs.map(entry => (
+                        {data.workLogs.map(entry => (
                             <li className="rounded-xl border border-[color:var(--line)] p-4" key={entry.id}>
                                 <div className="flex flex-wrap items-start justify-between gap-3">
                                     <div>
@@ -350,4 +222,8 @@ export default function DevProtectWorkspace() {
             </p>
         </section>
     );
+}
+
+export default function DevProtectWorkspace() {
+    return <PrivateWorkspaceVault>{workspace => <DevProtectForm {...workspace} />}</PrivateWorkspaceVault>;
 }

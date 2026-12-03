@@ -15,6 +15,10 @@ export default function SustainableWorkPage() {
             <div className="mt-8">
                 <WorkSituationAssistant />
             </div>
+            <nav className="mt-6 flex flex-wrap gap-3" aria-label="Herramientas de trabajo">
+                <Link href="/devevidence" className="btn-secondary">DevEvidence · registrar logros</Link>
+                <Link href="/devtime" className="btn-secondary">DevTime · registrar sesiones</Link>
+            </nav>
             <DevProtectWorkspace />
             <div className="mt-8 grid gap-5 md:grid-cols-2">
                 <section className="panel p-6">

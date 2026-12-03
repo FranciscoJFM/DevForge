@@ -5,8 +5,10 @@ import { Search } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { posts, products } from '@/lib/data';
 import { studyTracks } from '@/lib/studyTracks';
+import { DEVFORGE_FAVORITES_KEY, DEVFORGE_RECENT_KEY } from '@/lib/devHubStore';
 
 const resources = [
+    ['Mi espacio DevForge', '/devhub', 'dashboard personal proyectos pendientes recursos recientes favoritos local'],
     ['Wanchinchon Lang', '/wanchinchon', 'lenguaje educativos mundos seres vínculos sucesos reglas toalla Wanchinchon'],
     ['Historia de Wanchinchon', '/wanchinchon', 'historia niño toalla wanchonchin familia imaginación'],
     ['Explorar mundos Wanchinchon', '/wanchinchon/mundos', 'galería casa invernadero ejemplos seres sucesos'],
@@ -93,8 +95,8 @@ export default function ResourceSearch() {
     const openSearch = useCallback(() => {
         if (!dialog.current || dialog.current.open) return;
         setQuery('');
-        setFavorites(readSaved('devforge-favorites'));
-        setRecent(readSaved('devforge-recent'));
+        setFavorites(readSaved(DEVFORGE_FAVORITES_KEY));
+        setRecent(readSaved(DEVFORGE_RECENT_KEY));
         dialog.current.showModal();
     }, []);
 
@@ -103,8 +105,8 @@ export default function ResourceSearch() {
             const custom = event as CustomEvent<{ query?: string }>;
             if (!dialog.current || dialog.current.open) return;
             setQuery(custom.detail?.query?.trim() ?? '');
-            setFavorites(readSaved('devforge-favorites'));
-            setRecent(readSaved('devforge-recent'));
+            setFavorites(readSaved(DEVFORGE_FAVORITES_KEY));
+            setRecent(readSaved(DEVFORGE_RECENT_KEY));
             dialog.current.showModal();
         };
         const shortcut = (event: KeyboardEvent) => {
@@ -132,7 +134,7 @@ export default function ResourceSearch() {
     return (
         <>
             <button type="button" className="btn-secondary text-sm" aria-label="Buscar" aria-keyshortcuts="Control+K Meta+K" onClick={openSearch}>
-                <Search size={17} aria-hidden="true" /> <span className="compact-control-label">Buscar</span> <kbd aria-hidden="true" className="search-shortcut hidden xl:inline">Ctrl K</kbd>
+                <Search size={17} aria-hidden="true" /> <span className="compact-control-label">Buscar</span> <kbd aria-hidden="true" className="search-shortcut hidden xl:inline">Ctrl / ⌘ K</kbd>
             </button>
             <dialog ref={dialog} aria-labelledby="search-title" className="panel search-dialog fixed inset-0 m-auto w-[min(92vw,40rem)] p-5 text-[color:var(--text)]"
                 onKeyDown={event => {
@@ -155,7 +157,7 @@ export default function ResourceSearch() {
                             <Link className="block rounded px-2 py-3 hover:bg-[color:var(--surface-raised)]" href={href} onClick={() => {
                                 const next = [href, ...recent.filter(item => item !== href)].slice(0, 8);
                                 setRecent(next);
-                                writeSaved('devforge-recent', next);
+                                writeSaved(DEVFORGE_RECENT_KEY, next);
                                 dialog.current?.close();
                             }}>
                                 <span className="block font-semibold">{title}</span>
@@ -166,7 +168,7 @@ export default function ResourceSearch() {
                                 onClick={() => {
                                     const next = favorites.includes(href) ? favorites.filter(item => item !== href) : [...favorites, href];
                                     setFavorites(next);
-                                    writeSaved('devforge-favorites', next);
+                                    writeSaved(DEVFORGE_FAVORITES_KEY, next);
                                 }}>{favorites.includes(href) ? '★' : '☆'}</button>
                         </li>
                     ))}
