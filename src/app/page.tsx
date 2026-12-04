@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Boxes, BookOpen, Braces, BriefcaseBusiness, FileCode2, GitPullRequest, HeartHandshake, LayoutDashboard, ShieldCheck, Terminal, Workflow } from 'lucide-react';
+import { Boxes, BookOpen, Braces, BriefcaseBusiness, FileCode2, GitPullRequest, HeartHandshake, LayoutDashboard, ShieldAlert, ShieldCheck, Terminal, Workflow } from 'lucide-react';
 import HeroWorkbench from '@/components/HeroWorkbench';
 import HomeSearch from '@/components/HomeSearch';
 
@@ -18,7 +18,7 @@ const entryPaths = [
     { name: 'Crea', detail: 'Lenguaje de mundos y sucesos', href: '/wanchinchon', icon: Boxes },
     { name: 'Practica', detail: 'Laboratorios, código y diagnósticos', href: '/herramientas', icon: Terminal },
     { name: 'Crece', detail: 'Inglés, carrera y trabajo sostenible', href: '/empleo', icon: BriefcaseBusiness },
-    { name: 'Protégete', detail: 'Límites, acuerdos y canales de apoyo', href: '/trabajo-sostenible', icon: ShieldCheck },
+    { name: 'Protégete', detail: 'Límites, acuerdos y canales de apoyo', href: '/devprotect', icon: ShieldCheck },
 ];
 
 const routes = [
@@ -37,6 +37,7 @@ export default function Home() {
                     <p className="hero-description">Busca una herramienta, resuelve un problema o retoma tus proyectos y aprendizaje.</p>
                     <HomeSearch />
                     <div className="hero-actions">
+                        <Link className="btn-sos" href="/devprotect"><ShieldAlert size={18} aria-hidden="true" /> SOS Laboral</Link>
                         <Link className="btn-primary" href="/devhub"><LayoutDashboard size={18} aria-hidden="true" /> Mi espacio</Link>
                         <Link className="btn-primary" href="/rescue-center"><Braces size={19} aria-hidden="true" /> Resolver un problema</Link>
                         <Link className="btn-secondary" href="/academia"><BookOpen size={18} aria-hidden="true" /> Comenzar a aprender</Link>
@@ -95,6 +96,21 @@ export default function Home() {
                     <Link href="/ia-responsable" className="text-link">IA en el IDE</Link>
                 </div>
             </article>
+        </section>
+
+        <section className="containerx home-section" aria-labelledby="home-human-first">
+            <div className="home-human-first">
+                <p className="hero-topic">DEVFORGE · HUMAN FIRST</p>
+                <h2 id="home-human-first">Detrás de cada línea de código hay una persona.</h2>
+                <p>Una persona con sueños, responsabilidades, una familia y un futuro que merece construir.</p>
+                <p>Creemos que ningún desarrollador debería tener que elegir entre conservar su empleo y defender su dignidad.</p>
+                <p>Creamos herramientas para aprender, trabajar, conocer nuestros derechos, proteger nuestro tiempo y afrontar los momentos difíciles.</p>
+                <p>Porque desarrollar software no debería significar dejar de vivir.</p>
+                <div className="home-human-first-footer">
+                    <strong>Aprende. Construye. Protégete. Renace.</strong>
+                    <Link className="btn-sos" href="/devprotect">Explorar DevProtect <ShieldAlert size={17} aria-hidden="true" /></Link>
+                </div>
+            </div>
         </section>
 
         <section className="containerx home-section" aria-labelledby="home-work-tools">

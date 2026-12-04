@@ -9,6 +9,7 @@ import ThemeToggle from '@/components/ThemeToggle';
 import { useAuth } from '@/components/AuthProvider';
 
 const links = [
+    { href: '/devprotect', label: 'SOS Laboral', related: ['/devprotect'] },
     { href: '/desarrollo', label: 'Desarrollo', related: ['/proyectos', '/trayectoria'] },
     { href: '/academia', label: 'Academia', related: ['/videoblog', '/ingles', '/retos'] },
     { href: '/wanchinchon', label: 'Wanchinchon', related: ['/wanchinchon/aprender', '/wanchinchon/docs', '/wanchinchon/mundos', '/wanchinchon/playground'] },
